@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Local Notes</h1>
+      <p class="sub">Record or paste a meeting or a lecture, then summarize it with a small language model running on this computer. No internet needed once the models are downloaded.</p>
+    </div>
+    <div class="chips">
+      <span class="chip" id="netChip"><span class="dot"></span><span>checking network</span></span>
+      <span class="chip" id="engineChip"><span class="dot"></span><span>llama.cpp</span></span>
+    </div>
+  </header>
+
+  <div class="bar">
+    <label class="f" for="model">Model
+      <select id="model"></select>
+    </label>
+    <label class="f" for="style">Summary style
+      <select id="style">
+        <option value="bullets">Key points</option>
+        <option value="paragraph">Short paragraph</option>
+        <option value="meeting">Meeting minutes + actions</option>
+      </select>
+    </label>
+    <label class="f" for="lang">Output language
+      <select id="lang">
+        <option value="same">Same as input</option>
+        <option value="English">English</option>
+        <option value="French">French</option>
+        <option value="Chinese">Chinese</option>
+      </select>
+    </label>
+    <label class="f" for="whisper">Speech model
+      <select id="whisper"></select>
+    </label>
+    <label class="f" for="spoken">Spoken language
+      <select id="spoken"></select>
+    </label>
+    <label class="f" for="mic">Microphone
+      <select id="mic"></select>
+    </label>
+    <label class="f" for="vocab">Vocabulary (optional)
+      <input id="vocab" type="text" placeholder="Names, jargon: Sophie, Android, RuBisCO…"
+             title="Names and terms that will be said, separated by commas. Helps Whisper spell them right.">
+    </label>
+    <div class="grow">
+      <button id="modelBtn" disabled>Starting…</button>
+      <div class="progress"><i id="pbar"></i></div>
+      <div class="ptext" id="ptext">Connecting to the app…</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="pane">
+      <div class="ph">
+        <h2>Source</h2>
+        <div class="tools">
+          <button class="rec" id="recBtn">● Record</button>
+          <button id="fileBtn">Audio file</button>
+          <button id="sampleBtn">Load sample</button>
+          <button id="clearBtn">Clear</button>
+        </div>
+      </div>
+      <textarea id="src" aria-label="Text to summarize" placeholder="Paste meeting notes, a lecture transcript or an article here, or record audio."></textarea>
+      <div class="foot"><span id="srcStats">0 words</span><span id="asrStatus">Whisper runs locally</span></div>
+    </section>
+
+    <section class="pane">
+      <div class="ph">
+        <h2>Summary</h2>
+        <div class="tools">
+          <button class="primary" id="sumBtn" disabled>Summarize</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="copyBtn">Copy</button>
+        </div>
+      </div>
+      <div id="out" class="empty">Load a model, then press Summarize. The summary appears here as it is generated.</div>
+      <div class="foot"><span id="perf">—</span><span>nothing leaves this computer</span></div>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

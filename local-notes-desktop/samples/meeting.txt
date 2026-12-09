@@ -1,0 +1,16 @@
+Weekly product sync — Tuesday
+Attendees: Lea (PM), Karim (mobile), Sofia (ML), Tom (design)
+
+Lea opened by reviewing last week's beta feedback. Users like the offline summaries but find the first model download slow on mobile data; about 30% abandon during download. Karim proposed downloading the model only on Wi-Fi by default and showing a clear size estimate before starting. Everyone agreed.
+
+Sofia compared Llama 3.2 1B and 3B on 40 meeting transcripts. The 3B model produced noticeably better action items, but it is about 2.5 times slower on a mid-range Android phone and uses roughly 2.3 GB of memory, which crashed the app on two test devices. Decision: keep 1B as the default and offer 3B as an option on devices with at least 8 GB of RAM.
+
+Tom showed new designs for the summary screen, with action items pulled into a separate card. Feedback was positive; Karim asked for a copy-to-clipboard button on each action item.
+
+Battery: a 60-minute recording plus summary used about 9% battery on the Pixel test device. Sofia thinks Whisper base could be swapped for tiny on low-end phones to save power.
+
+Action items:
+- Karim: Wi-Fi-only download setting and size warning, by Friday.
+- Sofia: RAM check to unlock the 3B model; test Whisper tiny on low-end devices.
+- Tom: finalize the action-items card with per-item copy button.
+- Lea: send the updated beta build to the 200 testers next Tuesday.

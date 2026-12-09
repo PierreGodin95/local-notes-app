@@ -1,0 +1,18 @@
+# llama.cpp Python bindings: install it FIRST with the command in README.md,
+# which fetches a prebuilt version so you don't need a C++ compiler.
+llama-cpp-python>=0.3.0
+
+# Whisper speech-to-text (CTranslate2, fast on CPU). Reads mp3/m4a/mp4 without ffmpeg.
+faster-whisper>=1.0.0
+# PyAV 19 removed an option faster-whisper 1.2.1 uses: with it, transcribing an audio FILE fails with
+# "open() got an unexpected keyword argument 'metadata_errors'". Remove this pin once faster-whisper is fixed.
+av<19
+
+# Microphone recording
+sounddevice>=0.4.6
+numpy>=1.24
+
+# Native desktop window around the HTML interface (uses Edge WebView2 on Windows)
+pywebview>=5.0
+
+
